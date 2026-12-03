@@ -378,7 +378,7 @@ body{overflow:hidden;background:#fff;font-size:14px}
 
   <div class="pane" data-v="top">
    <p class="lead">2026 정규시즌 <b>타이틀 홀더</b> · 이름을 누르면 선수 기록 카드로 이동해요.</p>
-   <button class="awcta" type="button" id="awcta"><b>NEW</b><span>KBO 시상식(11/26) · 리얼글러브(12/1) · 프로야구대상(12/2) 수상 결과</span><i>보기 →</i></button>
+   <button class="awcta" type="button" id="awcta"><b>NEW</b><span>KBO 시상식(11/26)부터 서울스포츠 올해의 상(12/3)까지 수상 결과</span><i>보기 →</i></button>
    <div class="kings" id="kings"></div>
    <section class="sec" id="top5">
     <div class="sh"><div><div class="eyebrow" id="t5-eb">HITTERS</div><h2 id="t5-h">타자 부문별 TOP 5</h2></div><p>같은 기록은 공동 순위</p></div>
@@ -442,12 +442,12 @@ body{overflow:hidden;background:#fff;font-size:14px}
       <div><h3>신인상</h3><div class="tblw scrollbox"><table><thead><tr><th class="tl">연도</th><th class="tl">선수</th><th class="tl">팀</th></tr></thead><tbody id="aw-roy"></tbody></table></div></div>
      </div>
     </div>
-    <p class="src">1982~2026 KBO 정규시즌 · KBO 기록실 기준(11/24) · MVP·신인상 11/26 KBO 시상식 · 리얼글러브 12/1 · 프로야구대상 12/2 반영 · 비공식 정리본</p>
+    <p class="src">1982~2026 KBO 정규시즌 · KBO 기록실 기준(11/24) · MVP·신인상 11/26 KBO 시상식 · 리얼글러브 12/1 · 프로야구대상 12/2 · 올해의 상 12/3 반영 · 비공식 정리본</p>
    </section>
   </div>
 
  </div>
- <div class="ft"><span class="msg">궁금한 선수 기록은 <b>이 갤러리 게시글 댓글</b>로 물어보세요</span><span class="asof">2026 정규시즌 최종 · 시상식 12/2 반영</span></div>
+ <div class="ft"><span class="msg">궁금한 선수 기록은 <b>이 갤러리 게시글 댓글</b>로 물어보세요</span><span class="asof">2026 정규시즌 최종 · 시상식 12/3 반영</span></div>
 </div>
 <div class="toast" id="toast"></div>
 <span id="ch-h" hidden></span><span id="ch-p" hidden></span>
@@ -617,7 +617,12 @@ const AW26=[
   ['기록상',[['박성한','SSG','개막 22경기 연속 안타']]],['점프업상',[['최민석','두산']]],['레벨업상',[['김진욱','롯데']]],
   ['마르디 블룸',[['박재현','KIA']]],['마르디 커리지',[['하현승','키움']]],['마르디 임팩트',[['김주원','NC']]],
   ['프런트상',[['삼성 프런트','삼성','이종열 단장']]],['포토제닉상',[['박승규','삼성']]],['치어리더상',[['KT 응원단','KT']]]],
-  note:'마르디 메크르디 어워드(블룸·커리지·임팩트)는 올해 신설'}
+  note:'마르디 메크르디 어워드(블룸·커리지·임팩트)는 올해 신설'},
+ {t:'2026 서울스포츠 올해의 상',d:'12/3',rows:[
+  ['올해의 선수상',[['구자욱','삼성']],1],['감독상',[['박진만','삼성','감독']]],['코치상',[['손주인','삼성','코치']]],['기록상',[['강민호','삼성']]],
+  ['프런트상',[['삼성 라이온즈 구단','삼성']]],['투수상',[['고영표','KT']]],['타자상',[['김도영','KIA']]],['신인상',[['허인서','한화']]],
+  ['아마추어상',[['하현승','키움','부산고 출신 · 2027 신인']]],['인기상',[['박성한','SSG']]],['치어리더상',[['안지현','SSG','SSG 랜더스 응원단']]],
+  ['공로상',[['허구연','','KBO 총재']]],['특별상',[['울산 웨일즈','','퓨처스리그 소속']]]]}
 ];
 (function(){const box=document.getElementById('h-aw26');if(!box)return;
  const hl=el('div','awhl');hl.innerHTML='<b>김도영 시상식 싹쓸이</b> · KBO MVP(11/26)에 이어 리얼글러브 <b>3관왕</b>(올해의 선수·3루수·팬스 초이스), 프로야구대상 <b>대상</b>까지. 신인 <b>허인서</b>도 KBO 신인상·리얼글러브 포수·프로야구대상 신인상을 모두 받았어요.';box.append(hl);
@@ -625,7 +630,7 @@ const AW26=[
   const g=el('div','awg');for(const [k,ws,top] of a.rows){const r=el('div','awi'+(top?' hi':''));r.append(el('span','k',k));const w=el('div','w');
    for(const [n,tm,note] of ws){const s=el('span');const id=n+' ('+tm+')';
     if([...H,...P].some(r=>r.id===id)){const bt=el('button','lk',n);bt.type='button';bt.onclick=()=>openPlayer(id);s.append(bt)}else s.append(el('b',null,n));
-    if(!/프런트|응원단/.test(n))s.append(te(tm));if(note)s.append(el('small',null,note));w.append(s)}
+    if(tm&&!/프런트|응원단/.test(n))s.append(te(tm));if(note)s.append(el('small',null,note));w.append(s)}
    r.append(w);g.append(r)}
   b.append(g);if(a.note)b.append(el('div','awn',a.note));box.append(b)}
  const cta=document.getElementById('awcta');if(cta)cta.onclick=()=>{goTab('hist');document.querySelector('.ht[data-h="aw26"]').click()};
