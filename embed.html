@@ -319,6 +319,7 @@ body{overflow:hidden;background:#fff;font-size:14px}
 .awi .w{min-width:0;font-weight:800;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}
 .awi .w>span{display:inline-flex;align-items:center;gap:5px}
 .awi .w small{font-size:11.5px;color:var(--sub);font-weight:700;white-space:nowrap}
+.awi .w>span{flex-wrap:wrap;row-gap:1px}.awi .w>span>button,.awi .w>span>b{white-space:nowrap}.awi .w small{white-space:normal}
 .awi.hi{background:#fff8e6}.awi.hi .k{color:var(--gold-d)}
 .awi .te{font-size:12px;color:var(--sub);font-weight:700}
 .awn{font-size:12px;color:var(--sub);padding:8px 14px;border-top:1px solid var(--line);word-break:keep-all}
@@ -378,7 +379,7 @@ body{overflow:hidden;background:#fff;font-size:14px}
 
   <div class="pane" data-v="top">
    <p class="lead">2026 정규시즌 <b>타이틀 홀더</b> · 이름을 누르면 선수 기록 카드로 이동해요.</p>
-   <button class="awcta" type="button" id="awcta"><b>NEW</b><span>KBO 시상식(11/26)부터 일구상(12/7)까지 수상 결과</span><i>보기 →</i></button>
+   <button class="awcta" type="button" id="awcta"><b>NEW</b><span>골든글러브(12/8) 수상자 반영 · KBO 시상식(11/26)부터 모든 수상 결과</span><i>보기 →</i></button>
    <div class="kings" id="kings"></div>
    <section class="sec" id="top5">
     <div class="sh"><div><div class="eyebrow" id="t5-eb">HITTERS</div><h2 id="t5-h">타자 부문별 TOP 5</h2></div><p>같은 기록은 공동 순위</p></div>
@@ -442,12 +443,12 @@ body{overflow:hidden;background:#fff;font-size:14px}
       <div><h3>신인상</h3><div class="tblw scrollbox"><table><thead><tr><th class="tl">연도</th><th class="tl">선수</th><th class="tl">팀</th></tr></thead><tbody id="aw-roy"></tbody></table></div></div>
      </div>
     </div>
-    <p class="src">1982~2026 KBO 정규시즌 · KBO 기록실 기준(11/24) · MVP·신인상 11/26 KBO 시상식 · 리얼글러브 12/1 · 프로야구대상 12/2 · 올해의 상 12/3 · 일구상 12/7 반영 · 시상 당시 소속 기준 · 비공식 정리본</p>
+    <p class="src">1982~2026 KBO 정규시즌 · KBO 기록실 기준(11/24) · MVP·신인상 11/26 KBO 시상식 · 리얼글러브 12/1 · 프로야구대상 12/2 · 올해의 상 12/3 · 일구상 12/7 · 골든글러브 12/8 반영 · 시상 당시 소속 기준 · 비공식 정리본</p>
    </section>
   </div>
 
  </div>
- <div class="ft"><span class="msg">궁금한 선수 기록은 <b>이 갤러리 게시글 댓글</b>로 물어보세요</span><span class="asof">2026 정규시즌 최종 · 시상식 12/7 반영</span></div>
+ <div class="ft"><span class="msg">궁금한 선수 기록은 <b>이 갤러리 게시글 댓글</b>로 물어보세요</span><span class="asof">2026 정규시즌 최종 · 골든글러브 12/8 반영</span></div>
 </div>
 <div class="toast" id="toast"></div>
 <span id="ch-h" hidden></span><span id="ch-p" hidden></span>
@@ -588,9 +589,18 @@ document.querySelectorAll('.ht').forEach(b=>b.onclick=()=>{document.querySelecto
 setType(new URLSearchParams(location.search).get('t')==='p'?'p':'h',true);
 $('#q').value=T[TY].def[0];drawCard();
 
-/* ===== 2026 시상식 (리얼글러브 12/1 · 프로야구대상 12/2 · 올해의 상 12/3 · 일구상 12/7) =====
+/* ===== 2026 시상식 (골든글러브 12/8 · 리얼글러브 12/1 · 프로야구대상 12/2 · 올해의 상 12/3 · 일구상 12/7) =====
    팀 표기는 시상 당시 소속 기준. 선수 기록 카드는 2026 시즌 소속이므로, 이적 선수는 4번째 값에 카드 id를 지정 */
 const AW26=[
+ {t:'2026 KBO 골든글러브',d:'12/8 · KBO 주최 · 서울 롯데호텔 월드 · 포지션별 수상 + 올해의 감독상',rows:[
+  ['투수',[['곽빈','두산','데뷔 첫 수상 · 4년 만의 국내 투수']]],['포수',[['허인서','한화','36년 만에 신인상과 동시 수상']]],
+  ['1루수',[['오스틴','LG','2년 만에 탈환 · 외국인 최다 3회 타이']]],['2루수',[['박민우','NC']]],
+  ['3루수',[['김도영','KIA','득표율 97%']]],['유격수',[['박성한','SSG','생애 첫 수상']]],
+  ['외야수',[['구자욱','SSG','2026 삼성 · 12/3 FA 이적','구자욱 (삼성)'],['레이예스','롯데','외국인 최초 3년 연속'],['힐리어드','KT','첫 수상']]],
+  ['지명타자',[['강백호','한화']]],
+  ['올해의 감독상',[['이강철','KT','감독 · 정규시즌 1위(구단 최다 90승)']],1],
+  ['골든포토상',[['강민호','삼성']]],['페어플레이상',[['정수빈','두산']]]],
+  note:'구자욱은 12/3 SSG와 FA 계약 후 열린 시상식이라 SSG 소속으로 수상 · 수상 근거인 2026 시즌 기록은 삼성 소속 · 올해의 감독상은 2025년 신설'},
  {t:'2026 KBO 시상식',d:'11/26 · KBO 주최 · MVP·신인상 기자단 투표',rows:[
   ['MVP',[['김도영','KIA']],1],['신인상',[['허인서','한화']],1],
   ['타율',[['구자욱','삼성','.371']]],['홈런',[['김도영','KIA','45개']]],['타점',[['힐리어드','KT','139타점']]],['안타',[['레이예스','롯데','211개']]],
@@ -633,7 +643,7 @@ const AW26=[
   note:'고교야구 MVP상은 올해 신설 · 구자욱은 12/3 SSG와 FA 계약 후 열린 시상식이라 SSG로 표기 · 수상 근거인 2026 시즌 기록은 삼성 소속 · WPBL은 미국 여자 프로야구'}
 ];
 (function(){const box=document.getElementById('h-aw26');if(!box)return;
- const hl=el('div','awhl');hl.innerHTML='<b>김도영 시상식 싹쓸이</b> · KBO MVP(11/26)에 이어 리얼글러브 <b>3관왕</b>(올해의 선수·3루수·팬스 초이스), 프로야구대상 <b>대상</b>, 일구상 <b>일구대상</b>까지. 신인 <b>허인서</b>도 KBO 신인상·리얼글러브 포수·프로야구대상·올해의 상·일구상 신인상을 모두 받았어요.';box.append(hl);
+ const hl=el('div','awhl');hl.innerHTML='<b>김도영 시상식 싹쓸이</b> · KBO MVP(11/26), 리얼글러브 <b>3관왕</b>(올해의 선수·3루수·팬스 초이스), 프로야구대상 <b>대상</b>, 일구상 <b>일구대상</b>에 이어 골든글러브 3루수(득표율 <b>97%</b>)까지. 신인 <b>허인서</b>는 KBO 신인상에 포수 골든글러브까지 받았어요.<br><b>골든글러브(12/8)</b> · 감독상 KT <b>이강철</b> · 구자욱은 FA 이적한 SSG 소속으로 외야 수상';box.append(hl);
  for(const a of AW26){const b=el('div','awb');const h=el('div','awh');h.append(el('b',null,a.t),el('span',null,a.d));b.append(h);
   const g=el('div','awg');for(const [k,ws,top] of a.rows){const r=el('div','awi'+(top?' hi':''));r.append(el('span','k',k));const w=el('div','w');
    for(const [n,tm,note,pid] of ws){const s=el('span');const id=pid||n+' ('+tm+')';
