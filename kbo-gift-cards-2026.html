@@ -134,6 +134,8 @@ details.guide:not([open]) summary .tg::after{content:' ▼'}
 .out{background:#151C2E;border:1px solid #3A4360;border-radius:12px;padding:12px;display:grid;gap:10px}
 .out img{width:100%;height:auto;border-radius:10px;display:block}
 .out p{font-size:12px;color:#AEB5C8}
+.acts a.sec{background:#fff;border:1px solid #cfd4e2;color:var(--ink)}
+.acts a.pri{background:var(--gold);color:#1a1406}
 .acts a{flex:1 1 0;min-height:46px;border-radius:11px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none}
 footer{margin-top:32px;font-size:12px;color:#8F97AD;text-align:center;line-height:1.7}
 /* ===== 갤러리 게시글 iframe 전용 레이아웃 · 밝은 배경 (기록실과 같은 구조) ===== */
@@ -171,22 +173,48 @@ h2{color:var(--ink);font-size:17px}
 .it[aria-current="true"]{border-color:var(--navy);background:#eef1fb;box-shadow:inset 0 0 0 1px var(--navy)}
 .more{border-color:#cfd4e2;color:var(--ink)}
 .empty{color:var(--sub)}
-.side{position:sticky;top:0}
-@media (max-width:760px){.side{position:static}}
+.side{position:sticky;top:0;max-height:calc(100vh - 128px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:4px}
+@media (max-width:760px){.side{position:static;max-height:none;overflow:visible}}
 .acts .pri{background:var(--gold);color:#1a1406}
 .acts .sec{background:#fff;border:1px solid #cfd4e2;color:var(--ink)}
 .cp,.out{background:#fff;border:1px solid var(--line);color:var(--ink)}
 .cp small{color:var(--sub)}.cp small.ok{color:#1d7a4b}.cp small.warn{color:#8a5a00}
 .out p{color:var(--sub)}
+[hidden]{display:none!important}
+.cap{position:fixed;inset:0;z-index:100;background:#0B1020;display:flex;align-items:center;justify-content:center;padding:8px 8px 44px}
+.cap img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.cap button{position:absolute;left:0;right:0;bottom:0;min-height:40px;border:0;background:#1B2234;color:#D5DAE6;font-size:12.5px;font-weight:700}
 .guidebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
 .guidebox h2{margin-bottom:4px}
 .gb{padding:0;color:var(--ink)}
 .gb b{color:var(--navy)}
 footer{color:var(--sub);margin:4px 0 18px;padding:0 14px}
+.pane[data-v=ex]{padding-top:10px;padding-bottom:10px}
+.panel.on-ex footer{display:none}
+@media (max-width:800px){.dsk{display:none}.pane[data-v=ex] .lead{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pane[data-v=ex] .ex{padding-bottom:4px}}
+.pane[data-v=ex] .lead{margin-bottom:10px}
+.pane[data-v=ex] .cta{margin-top:10px;min-height:44px}
+.gc.mini .band{padding:9px 14px 7px;font-size:12px}
+.gc.mini .body{padding:12px 14px 10px;gap:10px}
+.gc.mini .pan{width:88px;height:100px}
+.gc.mini .pan .L{font-size:76px}
+.gc.mini .pan .M{font-size:30px;margin-top:8px}
+.gc.mini .pan .pos{font-size:9.5px;left:7px;bottom:5px}
+.gc.mini .nm{font-size:22px}
+.gc.mini .rows{gap:5px}
+.gc.mini .row .k{width:64px;font-size:12px}
+.gc.mini .row .v{font-size:12.5px}
+.gc.mini .row .g{font-size:13.5px}
+.gc.mini .md img{width:44px;height:44px}
+.gc.mini .md .bub{font-size:12px;padding:7px 9px}
+.gc.mini .open{border:0;border-top:1px solid #222A3E;background:none;color:#E3E7F0;font-size:12.5px;font-weight:700;min-height:38px;width:100%}
+.gc.mini .open:hover{background:#1B2234}
+.gc .pan .lt{margin-top:-8px}
 </style>
 </head>
 <body>
 <div class="gate"><img class="mimg" alt="만두"><b>이 카드는 디시인사이드 갤러리에서만 볼 수 있어요</b><span style="color:#AEB5C8;font-size:14px">갤러리 게시글에서 확인해 주세요.</span></div>
+<div class="cap" id="cap" hidden role="dialog" aria-label="캡처용 카드"><img id="capimg" alt=""><button type="button" id="capx">화면을 캡처해서 저장하세요 · 눌러서 닫기</button></div>
 <div class="app">
   <div class="top">
     <div class="t1"><img class="mimg" alt=""><h1>만두의 눈 <em>2026 기프트 카드</em></h1><span class="vt vtxt"></span></div>
@@ -198,7 +226,7 @@ footer{color:var(--sub);margin:4px 0 18px;padding:0 14px}
   </div>
   <div class="panel" id="panel" role="tabpanel">
     <div class="pane" data-v="ex">
-      <p class="lead">만두가 2026 정규시즌 기록을 보고 선수의 재능을 알아챘어요. 만두가 먼저 알아본 선수 3명이에요.</p>
+      <p class="lead">만두가 먼저 알아본 선수 3명이에요.<span class="dsk"> 카드를 눌러 자세히 보세요.</span></p>
       <div class="ex" id="ex"></div>
       <button class="cta" type="button" data-go="find">다른 선수 카드 찾아보기 →</button>
     </div>
@@ -217,7 +245,7 @@ footer{color:var(--sub);margin:4px 0 18px;padding:0 14px}
         <div class="mine"><label for="me">내 한 줄 평 <span id="mecnt">0/40</span></label><input id="me" type="text" maxlength="40" placeholder="예: 내년엔 50홈런 간다" autocomplete="off"><p>카드와 댓글용 복사에 같이 들어가요. 이 기기에만 저장돼요.</p></div>
         <div class="acts"><button type="button" class="pri" id="save">이미지로 저장</button><button type="button" class="sec" id="copy">댓글용 복사</button></div>
         <div class="cp"><small id="cpst">댓글에 붙여 넣을 내용</small><span id="cptx"></span></div>
-        <div class="out" id="out" hidden><img id="oimg" alt=""><div class="acts"><a class="pri" id="dl" href="#">다운로드</a><button type="button" class="sec" id="oclose">닫기</button></div><p>다운로드가 안 되면 PC는 이미지를 오른쪽 클릭해 '다른 이름으로 저장', 모바일은 이미지를 길게 눌러 저장해 주세요.</p></div>
+        <div class="out" id="out" hidden><img id="oimg" alt=""><div class="acts"><button type="button" class="pri" id="oshare" hidden>사진에 저장·공유</button><a class="pri" id="dl" href="#">다운로드</a></div><div class="acts"><button type="button" class="sec" id="ocap">캡처용 크게 보기</button><a class="sec" id="onew" href="#" target="_blank" rel="noopener">새 창에서 열기</a></div><div class="acts"><button type="button" class="sec" id="oclose">닫기</button></div><p>휴대폰에서 다운로드가 안 되면 '사진에 저장·공유'를 누르거나 이미지를 길게 눌러 저장해 주세요. 디시 앱처럼 둘 다 안 되는 곳에서는 '캡처용 크게 보기'를 누른 뒤 화면을 캡처하면 돼요. PC는 이미지를 오른쪽 클릭해 '다른 이름으로 저장'도 돼요.</p></div>
       </div>
     </div>
     </div>
@@ -265,9 +293,9 @@ function gc(v){return v>=97?'#F2C14E':v>=85?'#6FD3A0':v>=65?'#8FB3FF':v>=40?'#C9
 function ogcL(g){return g==='S'?'#9A6A00':g[0]==='A'?'#1D7A4B':g[0]==='B'?'#2F5FC4':g[0]==='C'?'#5B6280':'#6B7280'}
 function ogc(g){return g==='S'?'#F2C14E':g[0]==='A'?'#6FD3A0':g[0]==='B'?'#8FB3FF':g[0]==='C'?'#C9CED8':'#8A91A0'}
 var BY={};D.forEach(function(c){BY[c.c]=c});
-function card(c,mine){
+function card(c,mine,mini){
   var t=TEAM[c.t]||TEAM['KT'],L=c.q?c.g[0]:'?',M=c.q?c.g.slice(1):'';
-  var h='<article class="gc" aria-label="'+esc(c.n+' 기프트 카드')+'">'+
+  var h='<article class="gc'+(mini?' mini':'')+'" aria-label="'+esc(c.n+' 기프트 카드')+'">'+
    '<div class="band" style="background:'+t.band+';border-bottom-color:'+t.line+';color:'+t.fg+'"><span>'+esc(t.full+' · '+c.r)+'</span><span class="num">2026 GIFT</span></div>'+
    '<div class="body"><div class="hero"><div class="pan" style="background:'+t.tint+';border-color:'+t.ed+'"><div class="lt"><span class="L num" style="text-shadow:3px 3px 0 '+t.ed+'">'+L+'</span><span class="M num">'+esc(M)+'</span></div><span class="pos">'+(c.y==='h'?'HITTER':'PITCHER')+'</span></div>'+
    '<div class="who"><span class="nm">'+esc(c.n)+'</span>'+
@@ -275,10 +303,11 @@ function card(c,mine){
        :'<span class="og">표본 부족 · '+esc(c.u)+'</span>')+'</div></div>';
   if(c.q){h+='<div class="rows">';c.s.forEach(function(s){h+='<div class="row"><span class="k">'+esc(s[0])+'</span><span class="bar"><i style="width:'+s[1]+'%;background:'+gc(s[1])+'"></i></span><span class="v num">'+s[1]+'</span><span class="g num" style="color:'+gc(s[1])+'">'+gr(s[1])+'</span></div>'});h+='</div>'}
   else h+='<div class="few">기록이 적어서 능력치를 매기지 않았어요.<br>'+(c.y==='h'?'200타석':'30이닝')+'을 채우면 등급이 생겨요.</div>';
-  h+='<div class="raw">';c.raw.forEach(function(r){h+='<div><small>'+esc(r[0])+'</small><span class="num">'+esc(r[1])+'</span></div>'});h+='</div>';
-  if(c.a&&c.a.length){h+='<div class="aw">';c.a.forEach(function(a){h+='<span>'+esc(a)+'</span>'});h+='</div>'}
+  if(!mini){h+='<div class="raw">';c.raw.forEach(function(r){h+='<div><small>'+esc(r[0])+'</small><span class="num">'+esc(r[1])+'</span></div>'});h+='</div>'}
+  if(!mini&&c.a&&c.a.length){h+='<div class="aw">';c.a.forEach(function(a){h+='<span>'+esc(a)+'</span>'});h+='</div>'}
   h+='<div class="md"><img src="'+MANDU+'" alt="만두"><div class="bub"><small>만두가 알아챈 재능</small>'+esc(c.l)+'</div></div>'+(mine?'<div class="me"><div class="bub"><small>내 한 줄 평</small>'+esc(mine)+'</div></div>':'')+'</div>'+
-   '<div class="ft"><span>카드 번호 <span class="num">'+c.c+'</span></span><button type="button" class="tog">'+esc(CONFIG.VERSION.split(' · ')[0])+'</button></div></article>';
+   (mini?'<button type="button" class="open" data-open="'+c.c+'">카드 자세히 보기 →</button></article>'
+        :'<div class="ft"><span>카드 번호 <span class="num">'+c.c+'</span></span><button type="button" class="tog">'+esc(CONFIG.VERSION.split(' · ')[0])+'</button></div></article>');
   return h;
 }
 function copyText(c,mine){
@@ -288,10 +317,10 @@ function copyText(c,mine){
   return '[기프트] '+c.n+'('+c.t+') '+c.g+' (OVR '+c.o+') · '+top+' · 기프트: '+c.tg+me+' · '+c.c;
 }
 document.querySelectorAll('.vtxt').forEach(function(e){e.textContent=CONFIG.VERSION});
-$('#ex').innerHTML=CONFIG.EXAMPLES.map(function(k){return BY[k]?card(BY[k]):''}).join('');
-function goTab(v){document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v)});document.querySelectorAll('.pane').forEach(function(p){p.hidden=p.dataset.v!==v});$('#panel').scrollTop=0}
+$('#ex').innerHTML=CONFIG.EXAMPLES.map(function(k){return BY[k]?card(BY[k],'',true):''}).join('');
+function goTab(v){document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v)});document.querySelectorAll('.pane').forEach(function(p){p.hidden=p.dataset.v!==v});$('#panel').scrollTop=0;$('#panel').classList.toggle('on-ex',v==='ex')}
 document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){goTab(t.dataset.v)})});
-document.addEventListener('click',function(e){var el=e.target;if(!el.closest)return;if(el.closest('.tog')){goTab('guide');return}var g=el.closest('[data-go]');if(g)goTab(g.dataset.go)});
+document.addEventListener('click',function(e){var el=e.target;if(!el.closest)return;if(el.closest('.tog')){goTab('guide');return}var o=el.closest('[data-open]');if(o){S.sel=o.dataset.open;S.q='';$('#q').value='';show();list();goTab('find');return}var g=el.closest('[data-go]');if(g)goTab(g.dataset.go)});
 goTab('ex');
 var S={q:'',team:'전체',type:'all',sort:'team',sel:CONFIG.EXAMPLES[0],n:40};
 var teams=['전체'].concat(Object.keys(TEAM));
@@ -369,13 +398,33 @@ function layout(x,c,m,D,W,P){
   return y+36+P;
 }
 function paint(c,m){var W=432,P=16,S=2,cv=document.createElement('canvas'),x=cv.getContext('2d');var h=layout(x,c,m,false,W,P);cv.width=W*S;cv.height=h*S;x.scale(S,S);x._h=h;layout(x,c,m,true,W,P);return cv}
+var OUT={blob:null,url:'',name:''};
 $('#save').addEventListener('click',function(){
-  var c=BY[S.sel],m=MINE[c.c]||'',url;
-  try{url=paint(c,m).toDataURL('image/png')}catch(e){status('이미지를 만들지 못했어요. 화면을 캡처해 주세요.','warn');return}
-  var o=$('#out');$('#oimg').src=url;$('#oimg').alt=c.n+' 기프트 카드 이미지';var a=$('#dl');a.href=url;a.download='gift-'+c.c+'-'+c.n+'.png';o.hidden=false;
-  o.scrollIntoView({behavior:'smooth',block:'nearest'});status('이미지를 만들었어요. 아래에서 저장해 주세요.','ok');
+  var c=BY[S.sel],m=MINE[c.c]||'',cv;
+  try{cv=paint(c,m)}catch(e){status('이미지를 만들지 못했어요. 화면을 캡처해 주세요.','warn');return}
+  var name='gift-'+c.c+'-'+c.n+'.png';
+  function done(blob){
+    if(OUT.url&&OUT.url.indexOf('blob:')===0){try{URL.revokeObjectURL(OUT.url)}catch(e){}}
+    var url;try{url=blob?URL.createObjectURL(blob):cv.toDataURL('image/png')}catch(e){url=cv.toDataURL('image/png')}
+    OUT={blob:blob,url:url,name:name};
+    $('#oimg').src=url;$('#oimg').alt=c.n+' 기프트 카드 이미지';
+    var a=$('#dl');a.href=url;a.download=name;$('#onew').href=url;
+    var canShare=false;try{canShare=!!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:'image/png'})]}))}catch(e){}
+    $('#oshare').hidden=!canShare;
+    $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth',block:'nearest'});
+    status('이미지를 만들었어요. 아래에서 저장해 주세요.','ok');
+  }
+  try{cv.toBlob(function(b){done(b)},'image/png')}catch(e){done(null)}
+});
+$('#oshare').addEventListener('click',function(){
+  if(!OUT.blob)return;
+  try{navigator.share({files:[new File([OUT.blob],OUT.name,{type:'image/png'})]}).catch(function(err){if(err&&err.name!=='AbortError')status('공유가 막혀 있어요. 이미지를 길게 눌러 저장해 주세요.','warn')})}
+  catch(e){status('공유가 막혀 있어요. 이미지를 길게 눌러 저장해 주세요.','warn')}
 });
 $('#oclose').addEventListener('click',function(){$('#out').hidden=true});
+$('#ocap').addEventListener('click',function(){if(!OUT.url)return;$('#capimg').src=OUT.url;$('#capimg').alt=$('#oimg').alt;$('#cap').hidden=false;$('#capx').focus()});
+$('#cap').addEventListener('click',function(){$('#cap').hidden=true;$('#ocap').focus()});
+$('#cap').addEventListener('keydown',function(e){if(e.key==='Escape'){$('#cap').hidden=true;$('#ocap').focus()}});
 
 $('#me').addEventListener('input',function(e){var v=e.target.value.replace(/\s+/g,' ').slice(0,40);if(v.trim())MINE[S.sel]=v;else delete MINE[S.sel];saveMine();show(true)});
 chips();list();show();
