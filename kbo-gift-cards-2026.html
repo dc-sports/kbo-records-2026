@@ -15,6 +15,7 @@ var CONFIG = {
   VERSION: '등급 기준 v1 · 12/21',
   EXAMPLES: ['H064', 'H002', 'P111'],   // 전체 갤러리: MVP 김도영 · 타율왕 구자욱 · 골든글러브 투수 곽빈
   EXAMPLE_LABELS: {'H064':'2026 MVP', 'H002':'2026 타율왕', 'P111':'골든글러브 투수'},
+  TEAM_EXAMPLES: {'삼성': ['H002', 'H005', 'P012']},   // 팀 갤러리 추천을 직접 고를 때 (없으면 2026 성적 상위 3명)
   ALLOW_ANYWHERE: false
 };
 /* 디시인사이드 게시글 iframe 안에서만 표시 (기록실과 같은 방식) */
@@ -382,8 +383,10 @@ if(TEAMQ){
   if(bh)pick.push(bh.c);if(bp)pick.push(bp.c);
   tq.forEach(function(c){if(pick.length<3&&pick.indexOf(c.c)<0)pick.push(c.c)});
   pick.sort(function(a,b){return BY[b].o-BY[a].o});
+  var man=(CONFIG.TEAM_EXAMPLES||{})[TEAMQ];if(man&&man.every(function(k){return BY[k]}))pick=man.slice();
   if(pick.length)CONFIG.EXAMPLES=pick;
-  $('#leadD').textContent='2026 성적으로 만두가 고른 '+TEAMQ+' 상위 3명입니다.';$('#leadM').textContent='2026 성적 '+TEAMQ+' 상위 3명';
+  if(man&&man.every(function(k){return BY[k]})){$('#leadD').textContent='2026 시즌 만두가 고른 '+TEAMQ+' 선수 3명입니다.';$('#leadM').textContent='만두가 고른 '+TEAMQ+' 3명'}
+  else{$('#leadD').textContent='2026 성적으로 만두가 고른 '+TEAMQ+' 상위 3명입니다.';$('#leadM').textContent='2026 성적 '+TEAMQ+' 상위 3명';}
 }
 $('#ex').innerHTML=CONFIG.EXAMPLES.map(function(k){return BY[k]?card(BY[k],'',true,TEAMQ?'':(CONFIG.EXAMPLE_LABELS||{})[k]):''}).join('');
 function goTab(v){document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.v===v)});document.querySelectorAll('.pane').forEach(function(p){p.hidden=p.dataset.v!==v});$('#panel').scrollTop=0;$('#panel').classList.toggle('on-ex',v==='ex');if(window.upd)upd()}
