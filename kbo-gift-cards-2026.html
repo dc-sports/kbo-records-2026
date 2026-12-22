@@ -50,7 +50,29 @@ h2{font-size:19px;margin:0 0 12px;letter-spacing:-.3px}
 section{margin-top:28px}
 /* 예시 카드 */
 .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:800px){.ex{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:8px}.ex>.gc{flex:0 0 280px;scroll-snap-align:start}}
+@media (max-width:800px) and (min-width:641px){.ex{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ex .gc.mini .band .num,.ex .gc.mini .band .awl{display:none}.ex .gc.mini .awm{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:800;color:#1A1406;background:#F2C14E;border-radius:6px;padding:2px 8px;white-space:nowrap}}
+@media (max-width:340px){.pane .ex .gc.mini .awm{font-size:9px;letter-spacing:-.7px;padding:2px 1px}}
+/* 모바일: 디시 앱의 좌우 스와이프(이전/다음 글)와 겹치지 않게, 옆으로 넘기지 않고 작은 카드 3장을 한 줄에 */
+@media (max-width:640px){.ex{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ex .gc.mini{border-radius:14px;cursor:pointer}
+.ex .gc.mini .band{padding:6px 8px 5px;font-size:11px;border-bottom-width:3px}
+.ex .gc.mini .band .num,.ex .gc.mini .band .awl{display:none}
+.ex .gc.mini .tf{display:none}.ex .gc.mini .ts{display:inline}
+.ex .gc.mini .body{padding:8px 8px 8px;gap:6px}
+.ex .gc.mini .hero{flex-direction:column;gap:7px}
+.ex .gc.mini .pan{width:100%;height:78px;border-radius:10px}
+.ex .gc.mini .pan .lt{margin-top:-4px}
+.ex .gc.mini .pan .L{font-size:60px}
+.ex .gc.mini .pan .M{font-size:24px;margin-top:6px}
+.ex .gc.mini .pan .pos{display:none}
+.ex .gc.mini .who{gap:4px}
+.ex .gc.mini .nm{font-size:17px;letter-spacing:-.5px}
+.ex .gc.mini .og{font-size:11.5px}.ex .gc.mini .og b{font-size:13px}
+.ex .gc.mini .tag{font-size:10.5px;padding:2px 7px 2px 5px;gap:3px;align-self:stretch;justify-content:center;text-align:center}
+.ex .gc.mini .tag svg{display:none}
+.ex .gc.mini .awm{display:block;font-size:10.5px;font-weight:800;color:#1A1406;background:#F2C14E;border-radius:5px;padding:2px 3px;text-align:center;white-space:nowrap;letter-spacing:-.4px;overflow:hidden;text-overflow:clip}
+.ex .gc.mini .rows,.ex .gc.mini .md{display:none}
+.ex .gc.mini .open{min-height:36px;font-size:12px}}
 /* 기준 안내 */
 details.guide{background:#151C2E;border:1px solid var(--line);border-radius:14px;margin-top:16px}
 details.guide summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
@@ -203,6 +225,7 @@ h2{color:var(--ink);font-size:17px}
 footer{color:var(--sub);margin:4px 0 18px;padding:0 14px}
 .fun{display:inline-block;font-size:11.5px;font-weight:800;color:#7A5200;background:#FFF3D1;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:1px}
 .mob{display:none}
+.ts,.awm{display:none}
 .funbox{background:#FFF8E5;border:1px solid #F5DFA3;border-radius:10px;padding:10px 12px;font-size:13px;color:#4A3A12;margin-bottom:12px}
 .funbox b{display:block;color:#7A5200;font-size:12.5px;margin-bottom:2px}
 .pane[data-v=ex]{padding-top:10px;padding-bottom:10px}
@@ -348,10 +371,10 @@ function ogc(g){return g==='S'?'#F2C14E':g[0]==='A'?'#6FD3A0':g[0]==='B'?'#8FB3F
 var BY={};D.forEach(function(c){BY[c.c]=c});
 function card(c,mine,mini,label){
   var t=TEAM[c.t]||TEAM['KT'],L=c.q?c.g[0]:'?',M=c.q?c.g.slice(1):'';
-  var h='<article class="gc'+(mini?' mini':'')+'" aria-label="'+esc(c.n+' 기프트 카드')+'">'+
-   '<div class="band" style="background:'+t.band+';border-bottom-color:'+t.line+';color:'+t.fg+'"><span>'+esc(t.full+' · '+c.r)+'</span>'+(label?'<span class="awl">'+esc(label)+'</span>':'<span class="num">2026 GIFT</span>')+'</div>'+
+  var h='<article class="gc'+(mini?' mini':'')+'"'+(mini?' data-open="'+c.c+'"':'')+' aria-label="'+esc(c.n+' 기프트 카드')+'">'+
+   '<div class="band" style="background:'+t.band+';border-bottom-color:'+t.line+';color:'+t.fg+'"><span><span class="tf">'+esc(t.full+' · '+c.r)+'</span><span class="ts">'+esc(c.t+' · '+(c.y==='h'?'타자':'투수'))+'</span></span>'+(label?'<span class="awl">'+esc(label)+'</span>':'<span class="num">2026 GIFT</span>')+'</div>'+
    '<div class="body"><div class="hero"><div class="pan" style="background:'+t.tint+';border-color:'+t.ed+'"><div class="lt"><span class="L num" style="text-shadow:3px 3px 0 '+t.ed+'">'+L+'</span><span class="M num">'+esc(M)+'</span></div><span class="pos">'+(c.y==='h'?'HITTER':'PITCHER')+'</span></div>'+
-   '<div class="who"><span class="nm">'+esc(c.n)+'</span>'+
+   '<div class="who"><span class="nm">'+esc(c.n)+'</span>'+(label?'<span class="awm">'+esc(label)+'</span>':'')+
    (c.q?'<span class="og">OVR <b class="num">'+c.o+'</b></span><span class="tag">'+STAR+esc(c.tg)+'</span>'
        :'<span class="og">출전 적은 선수 · '+esc(c.u)+'</span>')+'</div></div>';
   if(c.q){h+='<div class="rows">';c.s.forEach(function(s){h+='<div class="row"><span class="k">'+esc(s[0])+'</span><span class="bar"><i style="width:'+s[1]+'%;background:'+gc(s[1])+'"></i></span><span class="v num">'+s[1]+'</span><span class="g num" style="color:'+gc(s[1])+'">'+gr(s[1])+'</span></div>'});h+='</div>'
@@ -361,7 +384,7 @@ function card(c,mine,mini,label){
   if(!mini){h+='<div class="raw">';c.raw.forEach(function(r){h+='<div><small>'+esc(r[0])+'</small><span class="num">'+esc(r[1])+'</span></div>'});h+='</div>'}
   if(!mini&&c.a&&c.a.length){h+='<div class="aw">';c.a.forEach(function(a){h+='<span>'+esc(a)+'</span>'});h+='</div>'}
   h+='<div class="md"><img src="'+MANDU+'" alt="만두"><div class="bub"><small>만두가 알아챈 재능</small>'+esc(c.l)+'</div></div>'+(mine?'<div class="me"><div class="bub"><small>내 한 줄 평</small>'+esc(mine)+'</div></div>':'')+'</div>'+
-   (mini?'<button type="button" class="open" data-open="'+c.c+'">카드 자세히 보기 →</button></article>'
+   (mini?'<button type="button" class="open" data-open="'+c.c+'"><span class="dsk">카드 </span>자세히 보기 →</button></article>'
         :'<div class="ft"><span>카드 번호 <span class="num">'+c.c+'</span></span><button type="button" class="tog">'+esc(CONFIG.VERSION.split(' · ')[0])+'</button></div></article>');
   return h;
 }
